@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="850" viewBox="0 0 1080 850">
+<rect width="100%" height="100%" fill="white"/>
+<text x="540" y="34" text-anchor="middle" font-size="21">체이닝과 선형 탐지의 평균 조회 비용</text>
+<line x1="105" y1="72" x2="137" y2="72" stroke="#1769aa" stroke-width="2.5"/>
+<text x="145" y="77" font-size="13">체이닝 실측</text>
+<line x1="340" y1="72" x2="372" y2="72" stroke="#1769aa" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="380" y="77" font-size="13">체이닝 이론</text>
+<line x1="575" y1="72" x2="607" y2="72" stroke="#d06b16" stroke-width="2.5"/>
+<text x="615" y="77" font-size="13">선형 탐지 실측</text>
+<line x1="810" y1="72" x2="842" y2="72" stroke="#d06b16" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="850" y="77" font-size="13">선형 탐지 이론</text>
+<text x="105" y="93" font-size="17" font-weight="bold">성공 조회</text>
+<line x1="105" y1="365.00" x2="1045" y2="365.00" stroke="#dddddd"/>
+<text x="93" y="370.00" text-anchor="end" font-size="12">0.0</text>
+<line x1="105" y1="315.00" x2="1045" y2="315.00" stroke="#dddddd"/>
+<text x="93" y="320.00" text-anchor="end" font-size="12">1.4</text>
+<line x1="105" y1="265.00" x2="1045" y2="265.00" stroke="#dddddd"/>
+<text x="93" y="270.00" text-anchor="end" font-size="12">2.8</text>
+<line x1="105" y1="215.00" x2="1045" y2="215.00" stroke="#dddddd"/>
+<text x="93" y="220.00" text-anchor="end" font-size="12">4.2</text>
+<line x1="105" y1="165.00" x2="1045" y2="165.00" stroke="#dddddd"/>
+<text x="93" y="170.00" text-anchor="end" font-size="12">5.6</text>
+<line x1="105" y1="115.00" x2="1045" y2="115.00" stroke="#dddddd"/>
+<text x="93" y="120.00" text-anchor="end" font-size="12">7.0</text>
+<line x1="105.00" y1="115" x2="105.00" y2="365" stroke="#eeeeee"/>
+<text x="105.00" y="384" text-anchor="middle" font-size="11">0.10</text>
+<line x1="222.43" y1="115" x2="222.43" y2="365" stroke="#eeeeee"/>
+<text x="222.43" y="384" text-anchor="middle" font-size="11">0.20</text>
+<line x1="339.86" y1="115" x2="339.86" y2="365" stroke="#eeeeee"/>
+<text x="339.86" y="384" text-anchor="middle" font-size="11">0.30</text>
+<line x1="457.57" y1="115" x2="457.57" y2="365" stroke="#eeeeee"/>
+<text x="457.57" y="384" text-anchor="middle" font-size="11">0.40</text>
+<line x1="575.00" y1="115" x2="575.00" y2="365" stroke="#eeeeee"/>
+<text x="575.00" y="384" text-anchor="middle" font-size="11">0.50</text>
+<line x1="692.43" y1="115" x2="692.43" y2="365" stroke="#eeeeee"/>
+<text x="692.43" y="384" text-anchor="middle" font-size="11">0.60</text>
+<line x1="810.14" y1="115" x2="810.14" y2="365" stroke="#eeeeee"/>
+<text x="810.14" y="384" text-anchor="middle" font-size="11">0.70</text>
+<line x1="927.57" y1="115" x2="927.57" y2="365" stroke="#eeeeee"/>
+<text x="927.57" y="384" text-anchor="middle" font-size="11">0.80</text>
+<line x1="1045.00" y1="115" x2="1045.00" y2="365" stroke="#eeeeee"/>
+<text x="1045.00" y="384" text-anchor="middle" font-size="11">0.90</text>
+<line x1="105" y1="115" x2="105" y2="365" stroke="#333333"/>
+<line x1="105" y1="365" x2="1045" y2="365" stroke="#333333"/>
+<text x="25" y="240.0" text-anchor="middle" font-size="14" transform="rotate(-90 25 240.0)">평균 탐색 비용 (노드/슬롯)</text>
+<polyline points="105.00,327.63 222.43,325.49 339.86,324.75 457.57,322.13 575.00,320.52 692.43,318.72 810.14,317.12 927.57,314.31 1045.00,313.06" fill="none" stroke="#1769aa" stroke-width="2.5"/>
+<circle cx="105.00" cy="327.63" r="3.5" fill="#1769aa"/>
+<circle cx="222.43" cy="325.49" r="3.5" fill="#1769aa"/>
+<circle cx="339.86" cy="324.75" r="3.5" fill="#1769aa"/>
+<circle cx="457.57" cy="322.13" r="3.5" fill="#1769aa"/>
+<circle cx="575.00" cy="320.52" r="3.5" fill="#1769aa"/>
+<circle cx="692.43" cy="318.72" r="3.5" fill="#1769aa"/>
+<circle cx="810.14" cy="317.12" r="3.5" fill="#1769aa"/>
+<circle cx="927.57" cy="314.31" r="3.5" fill="#1769aa"/>
+<circle cx="1045.00" cy="313.06" r="3.5" fill="#1769aa"/>
+<polyline points="105.00,327.50 222.43,325.72 339.86,323.93 457.57,322.14 575.00,320.36 692.43,318.57 810.14,316.79 927.57,315.00 1045.00,313.22" fill="none" stroke="#1769aa" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle cx="105.00" cy="327.50" r="3.5" fill="#1769aa"/>
+<circle cx="222.43" cy="325.72" r="3.5" fill="#1769aa"/>
+<circle cx="339.86" cy="323.93" r="3.5" fill="#1769aa"/>
+<circle cx="457.57" cy="322.14" r="3.5" fill="#1769aa"/>
+<circle cx="575.00" cy="320.36" r="3.5" fill="#1769aa"/>
+<circle cx="692.43" cy="318.57" r="3.5" fill="#1769aa"/>
+<circle cx="810.14" cy="316.79" r="3.5" fill="#1769aa"/>
+<circle cx="927.57" cy="315.00" r="3.5" fill="#1769aa"/>
+<circle cx="1045.00" cy="313.22" r="3.5" fill="#1769aa"/>
+<polyline points="105.00,327.28 222.43,324.61 339.86,322.79 457.57,317.74 575.00,312.04 692.43,303.19 810.14,287.23 927.57,245.02 1045.00,189.74" fill="none" stroke="#d06b16" stroke-width="2.5"/>
+<circle cx="105.00" cy="327.28" r="3.5" fill="#d06b16"/>
+<circle cx="222.43" cy="324.61" r="3.5" fill="#d06b16"/>
+<circle cx="339.86" cy="322.79" r="3.5" fill="#d06b16"/>
+<circle cx="457.57" cy="317.74" r="3.5" fill="#d06b16"/>
+<circle cx="575.00" cy="312.04" r="3.5" fill="#d06b16"/>
+<circle cx="692.43" cy="303.19" r="3.5" fill="#d06b16"/>
+<circle cx="810.14" cy="287.23" r="3.5" fill="#d06b16"/>
+<circle cx="927.57" cy="245.02" r="3.5" fill="#d06b16"/>
+<circle cx="1045.00" cy="189.74" r="3.5" fill="#d06b16"/>
+<polyline points="105.00,327.30 222.43,324.83 339.86,321.64 457.57,317.38 575.00,311.44 692.43,302.52 810.14,287.62 927.57,257.90 1045.00,168.88" fill="none" stroke="#d06b16" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle cx="105.00" cy="327.30" r="3.5" fill="#d06b16"/>
+<circle cx="222.43" cy="324.83" r="3.5" fill="#d06b16"/>
+<circle cx="339.86" cy="321.64" r="3.5" fill="#d06b16"/>
+<circle cx="457.57" cy="317.38" r="3.5" fill="#d06b16"/>
+<circle cx="575.00" cy="311.44" r="3.5" fill="#d06b16"/>
+<circle cx="692.43" cy="302.52" r="3.5" fill="#d06b16"/>
+<circle cx="810.14" cy="287.62" r="3.5" fill="#d06b16"/>
+<circle cx="927.57" cy="257.90" r="3.5" fill="#d06b16"/>
+<circle cx="1045.00" cy="168.88" r="3.5" fill="#d06b16"/>
+<text x="105" y="463" font-size="17" font-weight="bold">실패 조회</text>
+<line x1="105" y1="735.00" x2="1045" y2="735.00" stroke="#dddddd"/>
+<text x="93" y="740.00" text-anchor="end" font-size="12">0.0</text>
+<line x1="105" y1="685.00" x2="1045" y2="685.00" stroke="#dddddd"/>
+<text x="93" y="690.00" text-anchor="end" font-size="12">11.2</text>
+<line x1="105" y1="635.00" x2="1045" y2="635.00" stroke="#dddddd"/>
+<text x="93" y="640.00" text-anchor="end" font-size="12">22.4</text>
+<line x1="105" y1="585.00" x2="1045" y2="585.00" stroke="#dddddd"/>
+<text x="93" y="590.00" text-anchor="end" font-size="12">33.6</text>
+<line x1="105" y1="535.00" x2="1045" y2="535.00" stroke="#dddddd"/>
+<text x="93" y="540.00" text-anchor="end" font-size="12">44.8</text>
+<line x1="105" y1="485.00" x2="1045" y2="485.00" stroke="#dddddd"/>
+<text x="93" y="490.00" text-anchor="end" font-size="12">56.0</text>
+<line x1="105.00" y1="485" x2="105.00" y2="735" stroke="#eeeeee"/>
+<text x="105.00" y="754" text-anchor="middle" font-size="11">0.10</text>
+<line x1="222.43" y1="485" x2="222.43" y2="735" stroke="#eeeeee"/>
+<text x="222.43" y="754" text-anchor="middle" font-size="11">0.20</text>
+<line x1="339.86" y1="485" x2="339.86" y2="735" stroke="#eeeeee"/>
+<text x="339.86" y="754" text-anchor="middle" font-size="11">0.30</text>
+<line x1="457.57" y1="485" x2="457.57" y2="735" stroke="#eeeeee"/>
+<text x="457.57" y="754" text-anchor="middle" font-size="11">0.40</text>
+<line x1="575.00" y1="485" x2="575.00" y2="735" stroke="#eeeeee"/>
+<text x="575.00" y="754" text-anchor="middle" font-size="11">0.50</text>
+<line x1="692.43" y1="485" x2="692.43" y2="735" stroke="#eeeeee"/>
+<text x="692.43" y="754" text-anchor="middle" font-size="11">0.60</text>
+<line x1="810.14" y1="485" x2="810.14" y2="735" stroke="#eeeeee"/>
+<text x="810.14" y="754" text-anchor="middle" font-size="11">0.70</text>
+<line x1="927.57" y1="485" x2="927.57" y2="735" stroke="#eeeeee"/>
+<text x="927.57" y="754" text-anchor="middle" font-size="11">0.80</text>
+<line x1="1045.00" y1="485" x2="1045.00" y2="735" stroke="#eeeeee"/>
+<text x="1045.00" y="754" text-anchor="middle" font-size="11">0.90</text>
+<line x1="105" y1="485" x2="105" y2="735" stroke="#333333"/>
+<line x1="105" y1="735" x2="1045" y2="735" stroke="#333333"/>
+<text x="575.0" y="832" text-anchor="middle" font-size="14">실제 적재율 (항목 수 / 용량)</text>
+<polyline points="105.00,734.47 222.43,733.96 339.86,733.81 457.57,733.18 575.00,732.76 692.43,732.29 810.14,731.90 927.57,731.49 1045.00,731.09" fill="none" stroke="#1769aa" stroke-width="2.5"/>
+<circle cx="105.00" cy="734.47" r="3.5" fill="#1769aa"/>
+<circle cx="222.43" cy="733.96" r="3.5" fill="#1769aa"/>
+<circle cx="339.86" cy="733.81" r="3.5" fill="#1769aa"/>
+<circle cx="457.57" cy="733.18" r="3.5" fill="#1769aa"/>
+<circle cx="575.00" cy="732.76" r="3.5" fill="#1769aa"/>
+<circle cx="692.43" cy="732.29" r="3.5" fill="#1769aa"/>
+<circle cx="810.14" cy="731.90" r="3.5" fill="#1769aa"/>
+<circle cx="927.57" cy="731.49" r="3.5" fill="#1769aa"/>
+<circle cx="1045.00" cy="731.09" r="3.5" fill="#1769aa"/>
+<polyline points="105.00,734.55 222.43,734.11 339.86,733.66 457.57,733.21 575.00,732.77 692.43,732.32 810.14,731.88 927.57,731.43 1045.00,730.98" fill="none" stroke="#1769aa" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle cx="105.00" cy="734.55" r="3.5" fill="#1769aa"/>
+<circle cx="222.43" cy="734.11" r="3.5" fill="#1769aa"/>
+<circle cx="339.86" cy="733.66" r="3.5" fill="#1769aa"/>
+<circle cx="457.57" cy="733.21" r="3.5" fill="#1769aa"/>
+<circle cx="575.00" cy="732.77" r="3.5" fill="#1769aa"/>
+<circle cx="692.43" cy="732.32" r="3.5" fill="#1769aa"/>
+<circle cx="810.14" cy="731.88" r="3.5" fill="#1769aa"/>
+<circle cx="927.57" cy="731.43" r="3.5" fill="#1769aa"/>
+<circle cx="1045.00" cy="730.98" r="3.5" fill="#1769aa"/>
+<polyline points="105.00,729.94 222.43,729.12 339.86,728.41 457.57,726.63 575.00,723.46 692.43,719.16 810.14,707.68 927.57,659.81 1045.00,531.05" fill="none" stroke="#d06b16" stroke-width="2.5"/>
+<circle cx="105.00" cy="729.94" r="3.5" fill="#d06b16"/>
+<circle cx="222.43" cy="729.12" r="3.5" fill="#d06b16"/>
+<circle cx="339.86" cy="728.41" r="3.5" fill="#d06b16"/>
+<circle cx="457.57" cy="726.63" r="3.5" fill="#d06b16"/>
+<circle cx="575.00" cy="723.46" r="3.5" fill="#d06b16"/>
+<circle cx="692.43" cy="719.16" r="3.5" fill="#d06b16"/>
+<circle cx="810.14" cy="707.68" r="3.5" fill="#d06b16"/>
+<circle cx="927.57" cy="659.81" r="3.5" fill="#d06b16"/>
+<circle cx="1045.00" cy="531.05" r="3.5" fill="#d06b16"/>
+<polyline points="105.00,730.01 222.43,729.28 339.86,728.22 457.57,726.57 575.00,723.84 692.43,718.83 810.14,707.97 927.57,677.02 1045.00,510.32" fill="none" stroke="#d06b16" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle cx="105.00" cy="730.01" r="3.5" fill="#d06b16"/>
+<circle cx="222.43" cy="729.28" r="3.5" fill="#d06b16"/>
+<circle cx="339.86" cy="728.22" r="3.5" fill="#d06b16"/>
+<circle cx="457.57" cy="726.57" r="3.5" fill="#d06b16"/>
+<circle cx="575.00" cy="723.84" r="3.5" fill="#d06b16"/>
+<circle cx="692.43" cy="718.83" r="3.5" fill="#d06b16"/>
+<circle cx="810.14" cy="707.97" r="3.5" fill="#d06b16"/>
+<circle cx="927.57" cy="677.02" r="3.5" fill="#d06b16"/>
+<circle cx="1045.00" cy="510.32" r="3.5" fill="#d06b16"/>
+</svg>
