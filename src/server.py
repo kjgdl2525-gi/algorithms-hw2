@@ -5,6 +5,8 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qsl, urlsplit
 
+from src.hash_table import HashTable
+from src.linear_hash_table import LinearHashTable
 from src.shortener import URLShortener
 
 
@@ -131,6 +133,23 @@ class _RequestHandler(BaseHTTPRequestHandler):
     def _table_page(self) -> str:
         table = self.server.shortener._url_to_code
         lines = ["URL → code 해시 테이블"]
+        if isinstance(table, LinearHashTable):
+            lines[0] += " (linear)"
+            self._append_linear_table(lines, table)
+        else:
+            self._append_chained_table(lines, table)
+
+        table_contents = "\n".join(escape(line) for line in lines)
+        return (
+            "<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\">"
+            "<title>테이블 상태</title><body>"
+            "<h1>실제 URL → code 테이블</h1>"
+            f"<pre>{table_contents}</pre>"
+            '<p><a href="/">돌아가기</a></p>'
+            "</body></html>"
+        )
+
+    def _append_chained_table(self, lines: list[str], table: HashTable) -> None:
         for bucket_index, first_node in enumerate(table._buckets):
             node = first_node
             if node is None:
@@ -156,15 +175,50 @@ class _RequestHandler(BaseHTTPRequestHandler):
                     value = next_value
                 node = node.next
 
-        table_contents = "\n".join(escape(line) for line in lines)
-        return (
-            "<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\">"
-            "<title>테이블 상태</title><body>"
-            "<h1>실제 URL → code 테이블</h1>"
-            f"<pre>{table_contents}</pre>"
-            '<p><a href="/">돌아가기</a></p>'
-            "</body></html>"
-        )
+    def _append_linear_table(
+        self,
+        lines: list[str],
+        table: LinearHashTable,
+    ) -> None:
+        for slot_index, entry in enumerate(table._slots):
+            if entry is None:
+                lines.append(f"Slot {slot_index}: EMPTY")
+                continue
+            lines.append(
+                f"Slot {slot_index}: URL={entry.key}, code={entry.value}"
+            )
+
+        for entry in table._slots:
+            if entry is None:
+                continue
+            if table.get(entry.key) != entry.value:
+                raise RuntimeError("stored URL could not be found in its table")
+            probe_count = table.last_probe_count
+            start = table._initial_slot(entry.key)
+            for offset in range(probe_count):
+                slot_index = (start + offset) % table.capacity
+                probed_entry = table._slots[slot_index]
+                if probed_entry is None:
+                    raise RuntimeError(
+                        "stored URL lookup encountered an empty slot"
+                    )
+                if probed_entry.key == entry.key:
+                    result = "match"
+                else:
+                    result = f"collision URL={probed_entry.key}"
+                lines.append(
+                    f"Probe URL={entry.key}, slot={slot_index}, result={result}"
+                )
+
+            value = 0
+            for character in entry.key:
+                next_value = (value * 31 + ord(character)) % table.capacity
+                lines.append(
+                    f"Horner URL={entry.key}, character={character!r}, "
+                    f"formula=({value} * 31 + {ord(character)}) % "
+                    f"{table.capacity} = {next_value}"
+                )
+                value = next_value
 
     def _send_error_page(self, status: int, message: str) -> None:
         page = (
@@ -199,11 +253,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run the URL shortener server")
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument(
+        "--table-type",
+        choices=("chaining", "linear"),
+        default="chaining",
+    )
     arguments = parser.parse_args()
 
     server = create_server(
         host=arguments.host,
         port=arguments.port,
+        shortener=URLShortener(table_type=arguments.table_type),
     )
     try:
         server.serve_forever()
