@@ -39,12 +39,14 @@
 
 `src/server.py`는 표준 라이브러리만 사용한다. `make serve`로 실행하며 기본 포트는 `8000`이고 Makefile의 `PORT` 값으로 바꿀 수 있다.
 
-- `GET /`은 URL 입력 폼을 보여 준다.
-- 폼은 `POST /shorten`으로 URL을 전송한다. 성공하면 발급된 코드를 포함한 같은 출처의 짧은 링크를 HTML로 보여 준다. 잘못된 입력에는 HTTP `400`과 오류 설명을 보여 준다.
+- `create_server(host="127.0.0.1", port=8000, shortener=None)`은 요청을 처리할 `HTTPServer`를 생성해 반환하되, 직접 서빙을 시작하지 않는다. `port=0`은 운영체제가 고른 임시 포트에 바인딩한다. `shortener`가 주어지면 그 인스턴스를 사용하고, 생략하면 새 `URLShortener`를 만든다. 호출자가 `serve_forever()`와 종료를 관리한다.
+- `GET /`은 `POST /shorten`으로 전송하는 `url` 필드의 URL 입력 폼을 보여 준다.
+- 폼은 URL을 `application/x-www-form-urlencoded` 형식으로 전송한다. 성공하면 HTTP `200`과 발급된 코드로 가는 상대 경로 `/<code>` 링크를 HTML로 보여 주며, 링크에는 `id="short-url"`을 지정한다. 잘못된 입력에는 HTTP `400`과 오류 설명을 보여 준다.
 - `GET /<code>`는 등록된 URL에 HTTP `302`로 리다이렉트한다. 형식이 잘못된 코드는 `400`, 형식은 맞지만 등록되지 않은 코드는 `404`를 반환한다.
-- 모르는 경로는 `404`를 반환한다. HTML 응답은 UTF-8로 제공한다.
-- GET /table은 실제 저장에 사용하는 해시 테이블의 상태를 보여 준다. 체이닝에서는 버킷별 노드에 URL과 단축 코드를 표시하고, 다음 노드 연결과 끝의 NULL을 확인할 수 있어야 한다.
-- /table에서 URL의 문자별 Horner 해시 계산 과정을 확인할 수 있어야 한다. 선형 탐지를 구현한 뒤에는 실제 슬롯 배치와 충돌 시 탐사 경로도 보여 준다.
+- 모르는 경로는 `404`를 반환한다. HTML 응답은 `Content-Type: text/html; charset=utf-8`로 제공한다.
+- `GET /table`은 실제 저장에 사용하는 해시 테이블의 상태를 보여 준다. 체이닝에서는 노드마다 `Bucket <index>: URL=<key>, code=<value>, next=<다음 URL 또는 NULL>` 형식으로 연결을 표시한다.
+- `/table`은 각 URL의 문자별 Horner 해시 계산을 `Horner URL=<url>, character=<repr(문자)>, formula=(<이전 해시> * 31 + <문자 코드>) % <용량> = <새 해시>` 형식으로 표시한다. 선형 탐지를 구현한 뒤에는 실제 슬롯 배치와 충돌 시 탐사 경로도 보여 준다.
+- 결과와 `/table`의 HTML에 URL을 표시할 때 텍스트와 속성값을 HTML 이스케이프하여 URL 문자가 마크업으로 해석되지 않게 한다.
 - /table은 코드 조회 경로보다 먼저 처리하여 단축 코드로 해석하지 않는다.
 
 ## 6. 경계 사례
