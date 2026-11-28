@@ -42,22 +42,25 @@
 
 `src/shortener.py`의 `URLShortener`는 하나의 서비스 인스턴스 안에서 URL→코드 테이블, 코드→URL 테이블 및 다음 ID를 관리한다.
 
+- `URLShortener(table_type="chaining")`의 기본값은 기존 동작과 같이 체이닝 `HashTable`이다. `table_type="linear"`이면 URL→code와 code→URL 양쪽에 `LinearHashTable`을 사용한다. 허용 값은 `"chaining"`과 `"linear"`뿐이며, 문자열이 아닌 값은 `TypeError`, 지원하지 않는 문자열은 `ValueError`를 발생시킨다.
 - `shorten(url) -> str`은 URL을 검증한 뒤 짧은 코드만 반환한다. URL은 공백이 없는 절대 `http://` 또는 `https://` 주소여야 하며 호스트 이름이 있어야 한다. 잘못된 포트, 다른 스킴(예: `ftp://`), 상대 주소, 공백 포함 주소, 빈 주소, 8,192자를 초과하는 주소는 거부한다. 문자열이 아닌 입력은 `TypeError`, 유효하지 않은 URL은 `ValueError`를 발생시킨다.
 - URL을 정규화하지 않고 입력 문자열 그대로 저장한다. 따라서 완전히 같은 문자열을 다시 넣으면 기존 코드를 반환하며 새 ID를 소비하지 않는다. 표기만 다른 URL은 별개의 입력이다.
 - 새로운 URL에는 1부터 시작하는 순차 ID를 부여하고, `base62.encode(id)`를 코드로 사용한다. 해시값으로 코드를 만들지 않는다. 예를 들어 새 URL 61번째의 코드는 `"Z"`, 62번째는 `"10"`이다.
 - `expand(code) -> str`은 코드를 검증하고 원래 URL을 반환한다. 유효한 Base62 문자열이지만 등록되지 않은 코드는 `KeyError`, 잘못된 문자나 빈 코드는 `ValueError`, 문자열이 아닌 입력은 `TypeError`를 발생시킨다. `"0"`은 문법상 유효하지만 발급된 적 없는 코드이므로 `KeyError` 대상이다.
+- 체이닝과 선형 탐지 선택은 단축·복원 결과에 영향을 주지 않는다. 두 방식 모두 URL 왕복, 같은 URL의 코드 재사용, 새 URL에 대한 순차 ID 및 Base62 경계 코드, URL·코드 입력 오류를 동일하게 처리한다.
 
 ## 5. 웹 서버
 
-`src/server.py`는 표준 라이브러리만 사용한다. `make serve`로 실행하며 기본 포트는 `8000`이고 Makefile의 `PORT` 값으로 바꿀 수 있다.
+`src/server.py`는 표준 라이브러리만 사용한다. `make serve`로 실행하며 기본 포트는 `8000`이고 Makefile의 `PORT` 값으로 바꿀 수 있다. 저장 방식 선택은 `make serve TABLE_TYPE=chaining` 또는 `make serve TABLE_TYPE=linear`로 한다. Makefile은 이를 `--table-type` 인자로 전달한다. CLI의 `--table-type`은 `chaining` 또는 `linear`를 받으며 기본값은 `chaining`이다. `create_server`에 `shortener`를 전달하면 전달된 서비스가 선택한 방식을 사용한다. 생략하면 기본 체이닝 `URLShortener`를 만든다.
 
 - `create_server(host="127.0.0.1", port=8000, shortener=None)`은 요청을 처리할 `HTTPServer`를 생성해 반환하되, 직접 서빙을 시작하지 않는다. `port=0`은 운영체제가 고른 임시 포트에 바인딩한다. `shortener`가 주어지면 그 인스턴스를 사용하고, 생략하면 새 `URLShortener`를 만든다. 호출자가 `serve_forever()`와 종료를 관리한다.
 - `GET /`은 `POST /shorten`으로 전송하는 `url` 필드의 URL 입력 폼을 보여 준다.
 - 폼은 URL을 `application/x-www-form-urlencoded` 형식으로 전송한다. 성공하면 HTTP `200`과 발급된 코드로 가는 상대 경로 `/<code>` 링크를 HTML로 보여 주며, 링크에는 `id="short-url"`을 지정한다. 잘못된 입력에는 HTTP `400`과 오류 설명을 보여 준다.
 - `GET /<code>`는 등록된 URL에 HTTP `302`로 리다이렉트한다. 형식이 잘못된 코드는 `400`, 형식은 맞지만 등록되지 않은 코드는 `404`를 반환한다.
 - 모르는 경로는 `404`를 반환한다. HTML 응답은 `Content-Type: text/html; charset=utf-8`로 제공한다.
-- `GET /table`은 실제 저장에 사용하는 해시 테이블의 상태를 보여 준다. 체이닝에서는 노드마다 `Bucket <index>: URL=<key>, code=<value>, next=<다음 URL 또는 NULL>` 형식으로 연결을 표시한다.
-- `/table`은 각 URL의 문자별 Horner 해시 계산을 `Horner URL=<url>, character=<repr(문자)>, formula=(<이전 해시> * 31 + <문자 코드>) % <용량> = <새 해시>` 형식으로 표시한다. 선형 탐지를 구현한 뒤에는 실제 슬롯 배치와 충돌 시 탐사 경로도 보여 준다.
+- `GET /table`은 실제 서비스가 사용하는 저장 테이블을 표시한다. 체이닝은 기존처럼 버킷과 연결 노드를 보여 준다. 선형 탐지는 모든 슬롯을 인덱스 순서로 출력한다. 점유 슬롯은 `Slot <index>: URL=<key>, code=<value>` 형식, 빈 슬롯은 `Slot <index>: EMPTY` 형식으로 표시한다.
+- 선형 탐지의 각 저장 URL에 대해 실제 초기 슬롯부터 저장 슬롯까지 탐사 경로를 순서대로 표시한다. 다른 키가 있는 슬롯은 `Probe URL=<url>, slot=<index>, result=collision URL=<점유 키>`로, 해당 키의 저장 슬롯은 `Probe URL=<url>, slot=<index>, result=match`로 표시한다. 배열 끝에서 처음 슬롯으로 순환하는 경로도 실제 슬롯 순서대로 표시한다.
+- 두 방식 모두 각 URL의 문자별 Horner 해시 계산을 `Horner URL=<url>, character=<repr(문자)>, formula=(<이전 해시> * 31 + <문자 코드>) % <용량> = <새 해시>` 형식으로 표시한다.
 - 결과와 `/table`의 HTML에 URL을 표시할 때 텍스트와 속성값을 HTML 이스케이프하여 URL 문자가 마크업으로 해석되지 않게 한다.
 - /table은 코드 조회 경로보다 먼저 처리하여 단축 코드로 해석하지 않는다.
 
