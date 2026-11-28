@@ -4,6 +4,7 @@ from urllib.parse import urlsplit
 
 from src.base62 import decode, encode
 from src.hash_table import HashTable
+from src.linear_hash_table import LinearHashTable
 
 
 class URLShortener:
@@ -11,9 +12,16 @@ class URLShortener:
 
     _MAX_URL_LENGTH = 8192
 
-    def __init__(self) -> None:
-        self._url_to_code = HashTable()
-        self._code_to_url = HashTable()
+    def __init__(self, table_type: str = "chaining") -> None:
+        if not isinstance(table_type, str):
+            raise TypeError("table_type must be a string")
+        if table_type not in ("chaining", "linear"):
+            raise ValueError("table_type must be 'chaining' or 'linear'")
+
+        table_class = HashTable if table_type == "chaining" else LinearHashTable
+        self._table_type = table_type
+        self._url_to_code = table_class()
+        self._code_to_url = table_class()
         self._next_id = 1
 
     @classmethod
