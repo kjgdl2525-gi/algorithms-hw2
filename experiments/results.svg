@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450" y="34" text-anchor="middle" font-size="21">체이닝 해시 테이블 탐색 비용</text>
+<line x1="90" y1="485.00" x2="870" y2="485.00" stroke="#dddddd"/>
+<text x="78" y="490.00" text-anchor="end" font-size="13">0.0</text>
+<line x1="90" y1="407.00" x2="870" y2="407.00" stroke="#dddddd"/>
+<text x="78" y="412.00" text-anchor="end" font-size="13">1.0</text>
+<line x1="90" y1="329.00" x2="870" y2="329.00" stroke="#dddddd"/>
+<text x="78" y="334.00" text-anchor="end" font-size="13">2.0</text>
+<line x1="90" y1="251.00" x2="870" y2="251.00" stroke="#dddddd"/>
+<text x="78" y="256.00" text-anchor="end" font-size="13">3.0</text>
+<line x1="90" y1="173.00" x2="870" y2="173.00" stroke="#dddddd"/>
+<text x="78" y="178.00" text-anchor="end" font-size="13">4.0</text>
+<line x1="90" y1="95.00" x2="870" y2="95.00" stroke="#dddddd"/>
+<text x="78" y="100.00" text-anchor="end" font-size="13">5.0</text>
+<line x1="90.00" y1="95" x2="90.00" y2="485" stroke="#eeeeee"/>
+<text x="90.00" y="509" text-anchor="middle" font-size="13">0.25</text>
+<line x1="141.99" y1="95" x2="141.99" y2="485" stroke="#eeeeee"/>
+<text x="141.99" y="509" text-anchor="middle" font-size="13">0.5</text>
+<line x1="246.01" y1="95" x2="246.01" y2="485" stroke="#eeeeee"/>
+<text x="246.01" y="509" text-anchor="middle" font-size="13">1</text>
+<line x1="454.01" y1="95" x2="454.01" y2="485" stroke="#eeeeee"/>
+<text x="454.01" y="509" text-anchor="middle" font-size="13">2</text>
+<line x1="662.00" y1="95" x2="662.00" y2="485" stroke="#eeeeee"/>
+<text x="662.00" y="509" text-anchor="middle" font-size="13">3</text>
+<line x1="870.00" y1="95" x2="870.00" y2="485" stroke="#eeeeee"/>
+<text x="870.00" y="509" text-anchor="middle" font-size="13">4</text>
+<line x1="90" y1="95" x2="90" y2="485" stroke="#333333"/>
+<line x1="90" y1="485" x2="870" y2="485" stroke="#333333"/>
+<text x="25" y="290.0" text-anchor="middle" font-size="15" transform="rotate(-90 25 290.0)">평균 노드 비교 수</text>
+<text x="480.0" y="542" text-anchor="middle" font-size="15">적재율 (실제 항목 수 / 버킷 수)</text>
+<polyline points="90.00,396.33 141.99,390.00 246.01,368.68 454.01,329.41 662.00,289.86 870.00,250.30" fill="none" stroke="#1769aa" stroke-width="2.5"/>
+<circle cx="90.00" cy="396.33" r="4" fill="#1769aa"/>
+<circle cx="141.99" cy="390.00" r="4" fill="#1769aa"/>
+<circle cx="246.01" cy="368.68" r="4" fill="#1769aa"/>
+<circle cx="454.01" cy="329.41" r="4" fill="#1769aa"/>
+<circle cx="662.00" cy="289.86" r="4" fill="#1769aa"/>
+<circle cx="870.00" cy="250.30" r="4" fill="#1769aa"/>
+<polyline points="90.00,397.25 141.99,387.50 246.01,368.00 454.01,329.00 662.00,290.00 870.00,251.00" fill="none" stroke="#1769aa" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle cx="90.00" cy="397.25" r="4" fill="#1769aa"/>
+<circle cx="141.99" cy="387.50" r="4" fill="#1769aa"/>
+<circle cx="246.01" cy="368.00" r="4" fill="#1769aa"/>
+<circle cx="454.01" cy="329.00" r="4" fill="#1769aa"/>
+<circle cx="662.00" cy="290.00" r="4" fill="#1769aa"/>
+<circle cx="870.00" cy="251.00" r="4" fill="#1769aa"/>
+<polyline points="90.00,466.01 141.99,446.34 246.01,406.37 454.01,326.78 662.00,251.41 870.00,173.84" fill="none" stroke="#c43c35" stroke-width="2.5"/>
+<circle cx="90.00" cy="466.01" r="4" fill="#c43c35"/>
+<circle cx="141.99" cy="446.34" r="4" fill="#c43c35"/>
+<circle cx="246.01" cy="406.37" r="4" fill="#c43c35"/>
+<circle cx="454.01" cy="326.78" r="4" fill="#c43c35"/>
+<circle cx="662.00" cy="251.41" r="4" fill="#c43c35"/>
+<circle cx="870.00" cy="173.84" r="4" fill="#c43c35"/>
+<polyline points="90.00,465.50 141.99,446.01 246.01,407.00 454.01,329.00 662.00,251.00 870.00,173.00" fill="none" stroke="#c43c35" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle cx="90.00" cy="465.50" r="4" fill="#c43c35"/>
+<circle cx="141.99" cy="446.01" r="4" fill="#c43c35"/>
+<circle cx="246.01" cy="407.00" r="4" fill="#c43c35"/>
+<circle cx="454.01" cy="329.00" r="4" fill="#c43c35"/>
+<circle cx="662.00" cy="251.00" r="4" fill="#c43c35"/>
+<circle cx="870.00" cy="173.00" r="4" fill="#c43c35"/>
+<line x1="90" y1="62" x2="122" y2="62" stroke="#1769aa" stroke-width="2.5"/>
+<text x="130" y="67" font-size="13">성공 실측</text>
+<line x1="310" y1="62" x2="342" y2="62" stroke="#1769aa" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="350" y="67" font-size="13">성공 이론</text>
+<line x1="90" y1="82" x2="122" y2="82" stroke="#c43c35" stroke-width="2.5"/>
+<text x="130" y="87" font-size="13">실패 실측</text>
+<line x1="310" y1="82" x2="342" y2="82" stroke="#c43c35" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="350" y="87" font-size="13">실패 이론</text>
+</svg>
